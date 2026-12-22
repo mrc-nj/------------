@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="武汉学院校园饮品店推荐与收藏网页，汇集楚园食堂、汉园食堂、陈一丹伉俪图书馆笔迹轻咖、校内商业街与东门东澜岸商圈的招牌饮品，支持分类筛选、关键词搜索、详情查看、收藏管理与评分评价。">
+  <title>奶茶不迷路 · 校园饮品店推荐与收藏</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8763f'/%3E%3Cpath d='M10 12h12l-2 12H12z' fill='%23fffdf8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="返回页面顶部">
+        <span class="logo-mark" aria-hidden="true">☕</span>
+        <span class="logo-text">奶茶不迷路<em>校园饮品推荐与收藏</em></span>
+      </a>
+
+      <form class="search-box" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="搜索饮品名、店铺或口味标签" aria-label="搜索饮品">
+        <button type="submit" aria-label="搜索">搜索</button>
+      </form>
+
+      <button class="fav-entry" id="favEntry" type="button" aria-controls="favDrawer" aria-expanded="false">
+        <span class="heart" aria-hidden="true">♥</span>
+        <span class="fav-entry-text">我的收藏</span>
+        <span class="badge" id="favCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 首屏介绍区 -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-tag">武汉学院 · 黄家湖畔 · 校园生活服务</p>
+        <h1>一杯好饮品，<br>给赶早八的湖边风充个电</h1>
+        <p class="hero-desc">
+          收录楚园食堂、汉园食堂、陈一丹伉俪图书馆「笔迹轻咖」、校内商业街、西区 8 栋库迪咖啡
+          与东门东澜岸步行街共 <strong>12 款</strong>招牌饮品。按口味分类筛选、查看位置与同学评价，
+          一键收藏你的“下课必点清单”。
+        </p>
+        <div class="hero-stats">
+          <div class="stat"><b id="statShops">6</b><span>合作店铺</span></div>
+          <div class="stat"><b id="statDrinks">12</b><span>在售饮品</span></div>
+          <div class="stat"><b id="statFav">0</b><span>已收藏</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-cup cup-a"></div>
+        <div class="art-cup cup-b"></div>
+        <div class="art-cup cup-c"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分类导航 -->
+  <nav class="cat-nav" aria-label="饮品分类导航">
+    <div class="container">
+      <ul class="cat-list" id="catList">
+        <li><button class="chip is-active" type="button" data-cat="all">全部饮品</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主体内容 -->
+  <main class="container main-area">
+    <section class="toolbar" aria-label="筛选与排序">
+      <p class="result-info">共找到 <b id="resultCount">0</b> 款饮品<span id="filterTip" class="filter-tip"></span></p>
+      <div class="toolbar-right">
+        <label class="only-fav">
+          <input type="checkbox" id="onlyFav">
+          <span>只看收藏</span>
+        </label>
+        <label class="sort-box">
+          排序
+          <select id="sortSelect">
+            <option value="default">综合推荐</option>
+            <option value="rating">评分从高到低</option>
+            <option value="priceAsc">价格从低到高</option>
+            <option value="priceDesc">价格从高到低</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- 饮品卡片列表：由 JavaScript 动态生成 -->
+    <section class="drink-grid" id="drinkGrid" aria-live="polite"></section>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-icon" aria-hidden="true">🥤</p>
+      <h3>暂时没有符合条件的饮品</h3>
+      <p>换个关键词，或者点击“全部饮品”重新看看。</p>
+      <button class="btn-primary" id="resetBtn" type="button">重置筛选条件</button>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>武汉学院 · 软件工程（中软班）· 《Web前端应用开发实验》期末考查作品</p>
+      <p class="footer-sub">店铺位置取材于武汉学院（武汉市江夏区黄家湖大道 333 号）校内实景，价格与评价为教学用模拟数据 · 建议使用 Chrome / Edge 浏览器访问</p>
+    </div>
+  </footer>
+
+  <!-- 详情弹窗 -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 收藏抽屉 -->
+  <aside class="drawer-mask" id="drawerMask" hidden>
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">我的收藏</h2>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭收藏夹">×</button>
+      </div>
+      <ul class="fav-list" id="favList"></ul>
+      <div class="drawer-foot">
+        <span>合计参考价</span>
+        <strong id="favTotal">￥0</strong>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 全局提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
